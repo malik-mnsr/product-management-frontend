@@ -1,0 +1,90 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+          <h3 class="mb-0">
+            {{ isEditMode ? '✏️ Modifier le produit' : '➕ Ajouter un nouveau produit' }}
+          </h3>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="productForm" (ngSubmit)="onSubmit()">
+            <!-- Name -->
+            <div class="mb-3">
+              <label for="name" class="form-label">Nom du produit</label>
+              <input
+                type="text"
+                class="form-control"
+                id="name"
+                formControlName="name"
+                placeholder="Entrez le nom du produit"
+                [class.is-invalid]="submitted && f['name'].errors"
+              />
+              <div class="invalid-feedback" *ngIf="submitted && f['name'].errors">
+                <span *ngIf="f['name'].errors['required']">Nom requis</span>
+                <span *ngIf="f['name'].errors['minlength']">Minimum 3 caractères</span>
+              </div>
+            </div>
+
+            <!-- Price -->
+            <div class="mb-3">
+              <label for="price" class="form-label">Prix</label>
+              <input
+                type="number"
+                class="form-control"
+                id="price"
+                formControlName="price"
+                placeholder="Entrez le prix"
+                step="0.01"
+                [class.is-invalid]="submitted && f['price'].errors"
+              />
+              <div class="invalid-feedback" *ngIf="submitted && f['price'].errors">
+                <span *ngIf="f['price'].errors['required']">Prix requis</span>
+                <span *ngIf="f['price'].errors['min']">Le prix doit être positif</span>
+              </div>
+            </div>
+
+            <!-- Expiration Date -->
+            <div class="mb-3">
+              <label for="expirationDate" class="form-label">Date d'expiration</label>
+              <input
+                type="date"
+                class="form-control"
+                id="expirationDate"
+                formControlName="expirationDate"
+                [class.is-invalid]="submitted && f['expirationDate'].errors"
+              />
+              <div class="invalid-feedback" *ngIf="submitted && f['expirationDate'].errors">
+                Date d'expiration requise
+              </div>
+            </div>
+
+            <!-- Buttons -->
+            <div class="d-flex gap-2">
+              <button
+                type="submit"
+                class="btn btn-primary"
+                [disabled]="loading"
+              >
+                <span *ngIf="!loading">
+                  {{ isEditMode ? 'Mettre à jour' : 'Créer' }}
+                </span>
+                <span *ngIf="loading">
+                  <span class="spinner-border spinner-border-sm me-2" role="status"></span>
+                  En cours...
+                </span>
+              </button>
+              <button
+                type="button"
+                class="btn btn-secondary"
+                (click)="cancel()"
+              >
+                Annuler
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

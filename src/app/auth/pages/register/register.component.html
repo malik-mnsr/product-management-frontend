@@ -1,0 +1,89 @@
+<div class="container mt-5">
+  <div class="row justify-content-center">
+    <div class="col-md-6">
+      <div class="card shadow-lg">
+        <div class="card-header bg-success text-white">
+          <h3 class="mb-0">🎉 Créer un compte</h3>
+        </div>
+        <div class="card-body">
+          <form [formGroup]="registerForm" (ngSubmit)="onSubmit()">
+            <!-- Name -->
+            <div class="mb-3">
+              <label for="name" class="form-label">Nom</label>
+              <input type="text" class="form-control" id="name" formControlName="name" placeholder="Entrez votre nom"
+                [class.is-invalid]="submitted && f['name'].errors" />
+              <div class="invalid-feedback" *ngIf="submitted && f['name'].errors">
+                <span *ngIf="f['name'].errors['required']">Nom requis</span>
+                <span *ngIf="f['name'].errors['minlength']">Minimum 3 caractères</span>
+              </div>
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+              <label for="email" class="form-label">Email</label>
+              <input type="email" class="form-control" id="email" formControlName="email"
+                placeholder="Entrez votre email" [class.is-invalid]="submitted && f['email'].errors" />
+              <div class="invalid-feedback" *ngIf="submitted && f['email'].errors">
+                <span *ngIf="f['email'].errors['required']">Email requis</span>
+                <span *ngIf="f['email'].errors['email']">Email invalide</span>
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="mb-3">
+              <label for="password" class="form-label">Mot de passe</label>
+              <input type="password" class="form-control" id="password" formControlName="password"
+                placeholder="Entrez votre mot de passe" [class.is-invalid]="submitted && f['password'].errors" />
+              <div class="invalid-feedback" *ngIf="submitted && f['password'].errors">
+                <span *ngIf="f['password'].errors['required']">Mot de passe requis</span>
+                <span *ngIf="f['password'].errors['minlength']">Minimum 6 caractères</span>
+              </div>
+            </div>
+
+            <!-- Confirm Password -->
+            <div class="mb-3">
+              <label for="confirmPassword" class="form-label">Confirmer mot de passe</label>
+              <input type="password" class="form-control" id="confirmPassword" formControlName="confirmPassword"
+                placeholder="Confirmez votre mot de passe"
+                [class.is-invalid]="submitted && (f['confirmPassword'].errors || registerForm.errors?.['passwordMismatch'])" />
+              <div class="invalid-feedback" *ngIf="submitted && registerForm.errors?.['passwordMismatch']">
+                Les mots de passe ne correspondent pas
+              </div>
+            </div>
+
+            <!-- Age -->
+            <div class="mb-3">
+              <label for="age" class="form-label">Âge</label>
+              <input type="number" class="form-control" id="age" formControlName="age" placeholder="Entrez votre âge"
+                [class.is-invalid]="submitted && f['age'].errors" />
+              <div class="invalid-feedback" *ngIf="submitted && f['age'].errors">
+                <span *ngIf="f['age'].errors['required']">Âge requis</span>
+                <span *ngIf="f['age'].errors['min']">Minimum 18 ans</span>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="d-grid gap-2">
+              <button type="submit" class="btn btn-success" [disabled]="loading">
+                <span *ngIf="!loading">S'inscrire</span>
+                <span *ngIf="loading">
+                  <span class="spinner-border spinner-border-sm me-2" role="status" aria-hidden="true"></span>
+                  Inscription en cours...
+                </span>
+              </button>
+            </div>
+
+            <!-- Login Link -->
+            <div class="text-center mt-3">
+              <p>Déjà un compte?
+                <a (click)="goToLogin()" class="text-primary cursor-pointer">
+                  Se connecter
+                </a>
+              </p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

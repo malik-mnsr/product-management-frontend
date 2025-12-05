@@ -1,0 +1,42 @@
+<div class="container mt-4">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card shadow">
+        <div class="card-header bg-info text-white">
+          <h3 class="mb-0">🔄 Générer les Profils Utilisateur</h3>
+        </div>
+        <div class="card-body">
+          <div class="alert alert-info" role="alert">
+            <h5>📊 À propos de cette opération:</h5>
+            <ul class="mb-0">
+              <li>Analyse les fichiers journaux pour les modèles de comportement des utilisateurs</li>
+              <li>Génère des profils utilisateur en fonction des types d'opération</li>
+              <li>Catégorise les utilisateurs en: READ_HEAVY, WRITE_HEAVY, etc.</li>
+              <li>Sauvegarde les profils en JSON dans le répertoire 'logs/profiles/'</li>
+            </ul>
+          </div>
+
+          <div *ngIf="!profileGenerated" class="text-center">
+            <button
+              class="btn btn-lg btn-info"
+              (click)="generateProfiles()"
+              [disabled]="loading"
+            >
+              <span *ngIf="!loading">🚀 Démarrer la génération</span>
+              <span *ngIf="loading">
+                <span class="spinner-border spinner-border-sm me-2"></span>
+                Génération en cours...
+              </span>
+            </button>
+          </div>
+
+          <div *ngIf="profileGenerated" class="alert alert-success">
+            <h5>✅ Génération réussie!</h5>
+            <p><strong>Nombre de profils générés:</strong> {{ generatedCount }}</p>
+            <p class="mb-0">Les profils ont été sauvegardés dans le répertoire 'logs/profiles/'</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

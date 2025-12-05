@@ -1,0 +1,64 @@
+<div class="container-fluid mt-4">
+  <h1>💰 Produits Chers</h1>
+
+  <div class="card mb-4">
+    <div class="card-body">
+      <div class="row">
+        <div class="col-md-6">
+          <label for="priceThreshold" class="form-label">Prix minimum (en $)</label>
+          <input
+            type="number"
+            class="form-control"
+            id="priceThreshold"
+            [(ngModel)]="priceThreshold"
+            min="0"
+            step="0.01"
+            placeholder="Entrez le prix minimum"
+          />
+        </div>
+        <div class="col-md-6 d-flex align-items-end">
+          <button
+            class="btn btn-success w-100"
+            (click)="searchExpensiveProducts()"
+            [disabled]="loading"
+          >
+            <span *ngIf="!loading">🔍 Rechercher</span>
+            <span *ngIf="loading">
+              <span class="spinner-border spinner-border-sm me-2"></span>
+              Recherche en cours...
+            </span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="loading" class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Chargement...</span>
+  </div>
+
+  <div *ngIf="!loading && searched && products.length > 0" class="table-responsive">
+    <table class="table table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Prix</th>
+          <th>Date d'expiration</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of products">
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td><span class="badge bg-warning text-dark">${{ product.price | number: '1.2-2' }}</span></td>
+          <td>{{ product.expirationDate }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div *ngIf="!loading && searched && products.length === 0" class="alert alert-info">
+    📭 Aucun produit trouvé au-dessus de ${{ priceThreshold | number: '1.2-2' }}
+  </div>
+</div>

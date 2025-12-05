@@ -1,0 +1,63 @@
+<div class="container-fluid mt-4">
+  <!-- Header -->
+  <div class="row mb-4">
+    <div class="col-md-8">
+      <h1>📦 Gestion des Produits</h1>
+    </div>
+    <div class="col-md-4 text-end">
+      <button class="btn btn-primary" (click)="addProduct()">
+        ➕ Ajouter un produit
+      </button>
+    </div>
+  </div>
+
+  <!-- Search Bar -->
+  <div class="row mb-3">
+    <div class="col-md-6">
+      <input
+        type="text"
+        class="form-control"
+        placeholder="🔍 Rechercher un produit..."
+        [(ngModel)]="searchText"
+      />
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div *ngIf="loading" class="spinner-border text-primary" role="status">
+    <span class="visually-hidden">Chargement...</span>
+  </div>
+
+  <!-- Products Table -->
+  <div *ngIf="!loading && filteredProducts.length > 0" class="table-responsive">
+    <table class="table table-hover">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Prix</th>
+          <th>Date d'expiration</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let product of filteredProducts">
+          <td>{{ product.id }}</td>
+          <td>{{ product.name }}</td>
+          <td><span class="badge bg-warning text-dark">${{ product.price | number: '1.2-2' }}</span></td>
+          <td>{{ product.expirationDate }}</td>
+          <td>
+            <button class="btn btn-sm btn-info me-2" (click)="viewProduct(product.id!)">👁️</button>
+            <button class="btn btn-sm btn-warning me-2" (click)="editProduct(product.id!)">✏️</button>
+            <button class="btn btn-sm btn-danger" (click)="deleteProduct(product.id!)">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Empty State -->
+  <div *ngIf="!loading && filteredProducts.length === 0" class="alert alert-info">
+    📭 Aucun produit trouvé
+  </div>
+</div>
